@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,24 +10,38 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- 顶部：品牌 + 连接 + 标签导航（一起 sticky，任何面板滚动都可见） -->
-  <div class="sticky-header">
+  <!-- 应用外壳：宽屏=左侧栏导航 + 右侧(顶栏+内容)，窄屏=块流(顶栏→横向标签→内容) -->
+  <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <img class="brand-logo" src="assets/logo.png" alt="盒子助手" aria-hidden="true" />
-        <span class="brand-name">盒子助手</span>
-        <span class="brand-sub">BoxADB</span>
-        <a class="social-icon" href="https://space.bilibili.com/250915741" target="_blank" rel="noopener" title="B站 · 悟空的日常" aria-label="B站主页">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7.2 4.6 9.3 8M16.8 4.6 14.7 8"/>
-            <path d="M3.5 9.6A2.6 2.6 0 0 1 6.1 7h11.8a2.6 2.6 0 0 1 2.6 2.6v6.8a2.6 2.6 0 0 1-2.6 2.6H6.1a2.6 2.6 0 0 1-2.6-2.6Z"/>
-            <path d="M8.6 11.6v3.2M15.4 11.6v3.2"/>
-          </svg>
-        </a>
+        <!-- 飞牛窗口标题已显示「盒子助手」，这里不再重复 logo 与名称，只留功能图标 -->
+        <span class="lang">
+          <button id="theme-btn" class="theme-ic" type="button" aria-haspopup="true" title="界面主题">🎨</button>
+          <div id="theme-menu" class="lang-menu" hidden role="menu">
+            <div class="lang-mi theme-mi" data-theme="light" role="menuitem"><span class="sw" style="background:#ffffff"></span><span>浅色（默认）</span><span class="lang-ck"></span></div>
+            <div class="lang-mi theme-mi" data-theme="default" role="menuitem"><span class="sw" style="background:#0e1116"></span><span>深色</span><span class="lang-ck"></span></div>
+            <div class="lang-mi theme-mi" data-theme="paper" role="menuitem"><span class="sw" style="background:#b8862d"></span><span>纸墨暖</span><span class="lang-ck"></span></div>
+            <div class="lang-mi theme-mi" data-theme="qinghua" role="menuitem"><span class="sw" style="background:#2857b8"></span><span>青花瓷</span><span class="lang-ck"></span></div>
+            <div class="lang-mi theme-mi" data-theme="songyan" role="menuitem"><span class="sw" style="background:#2e6e4e"></span><span>松烟绿</span><span class="lang-ck"></span></div>
+            <div class="lang-mi theme-mi" data-theme="tianqing" role="menuitem"><span class="sw" style="background:#3d8a96"></span><span>天青</span><span class="lang-ck"></span></div>
+            <div class="lang-mi theme-mi" data-theme="mixing" role="menuitem"><span class="sw" style="background:#d98a2b"></span><span>蜜杏</span><span class="lang-ck"></span></div>
+          </div>
+        </span>
         <a class="social-icon" href="https://hub.docker.com/r/wukongdaily/boxadb" target="_blank" rel="noopener" title="Docker Hub 镜像页" aria-label="Docker Hub">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>
         </a>
-        <a class="brand-tutorial" href="https://www.bilibili.com/video/BV1RwsG6dEd9" target="_blank" rel="noopener" title="看使用教程">教程</a>
+        <a class="social-icon" href="https://youtu.be/0jF1lBZ4Elw" target="_blank" rel="noopener" title="YouTube · 悟空的日常" aria-label="YouTube 频道">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.8" width="19" height="12.4" rx="3.6"/><path d="M10.3 9.4 14.8 12l-4.5 2.6Z"/></svg>
+        </a>
+        <a class="social-icon" href="https://space.bilibili.com/250915741" target="_blank" rel="noopener" title="B站 · 悟空的日常" aria-label="B站主页">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="8" width="17.6" height="11" rx="2.8"/><path d="M7.5 8 5.7 4.9M16.5 8l1.8-3.1"/><path d="M8.6 11.8v3M15.4 11.8v3"/></svg>
+        </a>
+        <a class="social-icon" href="https://club.fnnas.com/forum.php?mod=viewthread&tid=77159&extra=page%3D1" target="_blank" rel="noopener" title="飞牛 · 社区帖" aria-label="飞牛社区">
+          <svg viewBox="0 0 512 512" width="18" height="18" fill="currentColor" stroke="none" aria-hidden="true"><path d="M99.2 165.4C86.6 179.4 79 198 79 218.3v.3H63.5C28.4 218.6 0 190.1 0 155.1C0 123.2 13.2 92.7 36.5 71l16-15s-25 49.2-13.5 77.9c5.1 12.9 18.9 28.1 60.2 31.5m88.4 52.9h260.9c35.1 0 63.5-28.4 63.5-63.5c0-31.9-13.2-62.3-36.5-84.1l-16-15s25 49.2 13.5 77.9c-5.9 14.7-22.9 32.2-41.5 32.2h-244c-35.1 0-63.5 28.4-63.5 63.5V408c0 26.7 21.6 48.3 48.3 48.3h66.4c17.3 0 31.3-14 31.3-31.3v-41.1h45.8c17.3 0 31.3-14 31.3-31.3v-35.9c39.3 0 76.5-18.3 100.4-49.5l2.3-3H326.1c-17.3 0-31.3 14-31.3 31.3v29.1c0 3.7-3 6.8-6.8 6.8h-39.1c-17.3 0-31.3 14-31.3 31.3v28.9c0 6.7-5.5 12.2-12.2 12.2h-16.7c-6.7 0-12.2-5.5-12.2-12.2V229.3c0-6.1 5-11 11.1-11"/></svg>
+        </a>
+        <a class="social-icon" href="https://github.com/wukongdaily/boxadb-fnos" target="_blank" rel="noopener" title="GitHub · 仓库" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2c2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2a4.2 4.2 0 0 0-.1-3.2s-1.2-.4-4 1.5a5 5 0 0 0-2.6 0c-2.8-1.9-4-1.5-4-1.5a4.2 4.2 0 0 0-.1 3.2a4.6 4.6 0 0 0-1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6-.6 1.2-.5 2v3.5"/></svg>
+        </a>
       </div>
 
       <div class="conn">
@@ -77,10 +91,10 @@
         <button class="tab" data-view="apps">🗂 应用管理</button>
         <button class="tab" data-view="remote">🎮 遥控器</button>
         <button class="tab" data-view="logcat">📜 日志</button>
+        <button class="tab" data-view="about">ℹ️ 关于</button>
       </nav>
       <button class="tabs-arrow right" id="tabs-right" aria-label="向右滚动">›</button>
     </div>
-  </div>
 
   <!-- 内容区 -->
   <main class="content">
@@ -247,6 +261,28 @@
       <div class="log-body"><pre id="log-out">// 日志输出区（待接入）。未连接时为空。</pre></div>
     </section>
 
+    <!-- 关于（文案为草稿，待定稿） -->
+    <section class="panel hidden" id="view-about">
+      <div class="panel-head">
+        <h2>关于</h2>
+        <p class="muted">盒子助手 · BoxADB（飞牛 fnOS 版）</p>
+      </div>
+      <div class="card" style="max-width:760px">
+        <p style="margin-top:0">面向电视 / 盒子的网页版 ADB 工具箱。装在你的飞牛 NAS 上，手机、电脑、电视浏览器打开同一个地址即可管理家里的盒子——局域网扫描、设备列表、一次授权多端通用、安装 APK、终端、文字输入、遥控器、截图、一键改 NTP。</p>
+        <div class="info-grid" style="margin-top:16px">
+          <div class="info-item"><span class="k">版本</span><span class="v" id="about-version">—</span></div>
+          <div class="info-item"><span class="k">开发者</span><span class="v"><a href="https://space.bilibili.com/250915741" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">悟空的日常 ↗</a></span></div>
+          <div class="info-item"><span class="k">许可</span><span class="v">MIT（含第三方声明）</span></div>
+        </div>
+        <div class="row" style="margin-top:16px;flex-wrap:wrap;gap:10px">
+          <a class="btn ghost" href="https://github.com/wukongdaily/boxadb-fnos" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a class="btn ghost" href="https://github.com/wukongdaily/boxadb-fnos/issues" target="_blank" rel="noopener">反馈问题</a>
+          <a class="btn ghost" href="https://club.fnnas.com/forum.php?mod=viewthread&tid=77159&extra=page%3D1" target="_blank" rel="noopener">飞牛社区帖</a>
+        </div>
+        <p class="small" style="margin-top:16px;color:var(--muted-2)">本项目开源；内置 ADBKeyBoard 为 GPL-2.0；各设备品牌标志归其商标权人所有，仅用于识别设备。详见仓库 THIRD-PARTY-NOTICES.md。</p>
+      </div>
+    </section>
+
     <!-- 设备 -->
     <section class="panel" id="view-device">
       <div class="panel-head">
@@ -273,32 +309,9 @@
     </section>
 
   </main>
+  </div><!-- /app-shell -->
 
-  <footer class="foot">
-    <a class="social-icon" href="https://youtu.be/0jF1lBZ4Elw" target="_blank" rel="noopener" title="YouTube · 悟空的日常" aria-label="YouTube 频道">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2.5" y="5.8" width="19" height="12.4" rx="3.6"/>
-        <path d="M10.3 9.4 14.8 12l-4.5 2.6Z"/>
-      </svg>
-    </a>
-    <a class="social-icon" href="https://space.bilibili.com/250915741" target="_blank" rel="noopener" title="B站 · 悟空的日常" aria-label="B站主页">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3.2" y="8" width="17.6" height="11" rx="2.8"/>
-        <path d="M7.5 8 5.7 4.9M16.5 8l1.8-3.1"/>
-        <path d="M8.6 11.8v3M15.4 11.8v3"/>
-      </svg>
-    </a>
-    <a class="social-icon" href="https://club.fnnas.com/forum.php?mod=viewthread&tid=77159&extra=page%3D1" target="_blank" rel="noopener" title="飞牛 · 社区帖" aria-label="飞牛社区">
-      <svg viewBox="0 0 512 512" width="20" height="20" fill="#6B7688" stroke="none" aria-hidden="true">
-        <path d="M99.2 165.4C86.6 179.4 79 198 79 218.3v.3H63.5C28.4 218.6 0 190.1 0 155.1C0 123.2 13.2 92.7 36.5 71l16-15s-25 49.2-13.5 77.9c5.1 12.9 18.9 28.1 60.2 31.5m88.4 52.9h260.9c35.1 0 63.5-28.4 63.5-63.5c0-31.9-13.2-62.3-36.5-84.1l-16-15s25 49.2 13.5 77.9c-5.9 14.7-22.9 32.2-41.5 32.2h-244c-35.1 0-63.5 28.4-63.5 63.5V408c0 26.7 21.6 48.3 48.3 48.3h66.4c17.3 0 31.3-14 31.3-31.3v-41.1h45.8c17.3 0 31.3-14 31.3-31.3v-35.9c39.3 0 76.5-18.3 100.4-49.5l2.3-3H326.1c-17.3 0-31.3 14-31.3 31.3v29.1c0 3.7-3 6.8-6.8 6.8h-39.1c-17.3 0-31.3 14-31.3 31.3v28.9c0 6.7-5.5 12.2-12.2 12.2h-16.7c-6.7 0-12.2-5.5-12.2-12.2V229.3c0-6.1 5-11 11.1-11"/>
-      </svg>
-    </a>
-    <a class="social-icon" href="https://github.com/wukongdaily/boxadb-fnos" target="_blank" rel="noopener" title="GitHub · 仓库" aria-label="GitHub 仓库">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2c2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2a4.2 4.2 0 0 0-.1-3.2s-1.2-.4-4 1.5a5 5 0 0 0-2.6 0c-2.8-1.9-4-1.5-4-1.5a4.2 4.2 0 0 0-.1 3.2a4.6 4.6 0 0 0-1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6-.6 1.2-.5 2v3.5"/>
-      </svg>
-    </a>
-  </footer>
+
 
   <!-- 一键修改 NTP 与网络探测：写完必须重启才生效，重启前在这里确认 -->
   <div id="ntp-modal" hidden>

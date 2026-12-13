@@ -980,9 +980,43 @@ function showInsecureDialog(){
   m.hidden=false;
 }
 
+// ── 界面主题（🎨 菜单：默认深色 / 浅色 / 纸墨暖 / 青花瓷 / 松烟绿 / 天青 / 蜜杏 / 跟随系统）──
+// 全部配色靠 <html data-theme="..."> 命中 CSS 里的同名调色板；缺省不落属性 = 深色现状。
+function themeId(){ return state.prefs.theme || 'light'; }  // 飞牛版默认浅色，深色作为第二项可切回
+function applyTheme(id){
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  let real = (id || 'default');
+  if (real === 'system') real = (mq && mq.matches) ? 'light' : 'default';
+  if (real === 'default') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = real;
+}
+function renderThemeMenu(){
+  document.querySelectorAll('#theme-menu .theme-mi').forEach((el)=>{
+    const ck = el.querySelector('.lang-ck'); if (ck) ck.textContent = el.dataset.theme === themeId() ? '✓' : '';
+  });
+}
+function setThemeTo(id){ state.prefs.theme = id; savePrefs(); applyTheme(id); renderThemeMenu(); }
+function bindTheme(){
+  const btn = $('#theme-btn'), menu = $('#theme-menu'); if (!btn || !menu) return;
+  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; });
+  // 必须按类名 .theme-mi 命中，不能用 [data-theme]：主题生效后 <html> 自己就带 data-theme，
+  // closest('[data-theme]') 会一路向上命中 html，把点菜单项误判掉。
+  menu.addEventListener('click', (e) => {
+    const th = e.target.closest('.theme-mi'); if (!th) return;
+    setThemeTo(th.dataset.theme); menu.hidden = true;
+  });
+  document.addEventListener('click', () => { menu.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.hidden = true; });
+  // 选了「跟随系统」时，系统切深浅要立刻跟着换
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (themeId() === 'system') applyTheme('system'); });
+}
+
 // ── 启动 ───────────────────────────────────────────────
 function boot(){
-  bindProto(); bindHeader(); bindTabs(); bindTabsNav(); bindInstall(); bindApps(); bindRemote(); bindNtpModal(); bindLog(); bindDevices(); bindTextTab();
+  bindProto(); bindHeader(); bindTheme(); applyTheme(themeId()); renderThemeMenu(); bindTabs(); bindTabsNav(); bindInstall(); bindApps(); bindRemote(); bindNtpModal(); bindLog(); bindDevices(); bindTextTab();
+  // 「关于」版本：由服务端注入的 <meta name="boxadb-version"> 提供
+  { const av = $('#about-version'); const mv = document.querySelector('meta[name="boxadb-version"]'); if (av) av.textContent = (mv && mv.content) ? ('v' + mv.content) : '—'; }
   renderStatus();
   loadDevices();
   // ── 飞牛版钩子（由 patch-app-fnos.py 在构建期注入，桌面源码不含此段）──

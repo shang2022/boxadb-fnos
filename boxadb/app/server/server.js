@@ -34,6 +34,14 @@ const conf = {
   idleExitSec: Number(process.env.BRIDGE_IDLE_SECONDS || 0),       // >0：无会话 N 秒后自退
   stateDir: process.env.TRIM_PKGVAR || path.join(os.tmpdir(), 'boxadb-fnos'),
   pinPort: Number(process.env.BOXADB_PIN_PORT || 5555),
+  // 版本号：优先取飞牛注入的 TRIM_APPVER（权威，等于应用中心显示的版本），
+  // 再退回读包内 manifest（本地 dev 或 env 缺失时）。
+  version: process.env.TRIM_APPVER || (() => {
+    for (const p of [path.join(__dirname, '..', '..', 'manifest'), path.join(__dirname, '..', 'manifest')]) {
+      try { const m = fs.readFileSync(p, 'utf8').match(/^version\s*=\s*(.+)$/m); if (m) return m[1].trim(); } catch {}
+    }
+    return '';
+  })(),
 };
 
 // ── WebSocket 帧编解码（按 RFC 6455 实现；服务端发出帧不加掩码）──
@@ -255,7 +263,7 @@ function markSelfHosted(buf) {
   const j = s.indexOf('>', i);
   if (j < 0) return buf;
   const at = j + 1;
-  const meta = `\n<meta name="boxadb-mode" content="selfhosted"><meta name="boxadb-prefix" content="${conf.prefix}">`;
+  const meta = `\n<meta name="boxadb-mode" content="selfhosted"><meta name="boxadb-prefix" content="${conf.prefix}"><meta name="boxadb-version" content="${conf.version}">`;
   return Buffer.from(s.slice(0, at) + meta + s.slice(at), 'utf8');
 }
 
