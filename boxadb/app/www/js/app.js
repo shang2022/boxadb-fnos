@@ -432,9 +432,10 @@ async function installOne(li){
   li._installing=true; btn.disabled=true; badge.className='badge detect'; badge.textContent='安装中'; status.textContent='准备…'; bar.style.width='0';
   try{
     const T=await tango();
-    await T.installFile(file,(done,total)=>{ const p=Math.min(99,Math.round(done/((total||file.size)||1)*100)); bar.style.width=p+'%'; status.textContent=p+'%'; });
+    await T.installFile(file,(done,total,stage)=>{ if(stage==='install'){ bar.classList.add('busy'); bar.style.width='96%'; status.textContent='安装中，请稍候…'; return; } const p=Math.min(90,Math.round(done/((total||file.size)||1)*100)); bar.style.width=p+'%'; status.textContent='传输中 '+p+'%'; });
+    bar.classList.remove('busy');
     badge.className='badge ok'; badge.textContent='完成'; bar.style.width='100%'; status.textContent='已安装'; toast(`已安装：${file.name}`);
-  }catch(err){ badge.className='badge err'; badge.textContent='失败'; status.textContent=err.message; toast('安装失败：'+err.message,'err',4200); }
+  }catch(err){ bar.classList.remove('busy'); badge.className='badge err'; badge.textContent='失败'; status.textContent=err.message; toast('安装失败：'+err.message,'err',4200); }
   finally{ li._installing=false; btn.disabled=false; updateSummary(); }
 }
 async function installAll(){ const items=$$('#install-queue .q-item');
