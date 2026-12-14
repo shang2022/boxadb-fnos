@@ -1,5 +1,5 @@
 appname=boxadb
-version=0.1.29
+version=0.1.31
 display_name=盒子助手
 desc=网页版 ADB 助手（盒子/电视专用）：局域网扫描、安装 APK/XAPK/APKM、ADB 终端、遥控器、中英文文字输入、多设备管理、截图、重启。经飞牛统一网关访问，与 NAS 同源。
 maintainer=wukongdaily
@@ -15,4 +15,4 @@ checkport=false
 micro_app=true
 distributor=悟空的日常
 distributor_url=https://space.bilibili.com/250915741
-changelog=全新界面：支持多套配色主题（默认浅色，可切深色/纸墨暖/青花瓷等）；飞牛版重排布局，电脑用左侧导航、手机用顶部标签；新增「关于」页。
+changelog=修复：大 APK（如 70MB 的 Kodi）安装报「Socket closed」装不上，改用更稳的推送安装；应用列表包名改为最多两行完整显示，不再被截断；全新界面：多套配色主题（默认浅色）、电脑左侧导航 / 手机顶部标签自适应、新增「关于」页。
